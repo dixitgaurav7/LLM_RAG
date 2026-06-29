@@ -1,0 +1,3 @@
+[    2223ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://app.confident-ai.com/auth/signup:0
+[    2406ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://app.confident-ai.com/_vercel/insights/script.js:0
+[    2407ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ https://app.confident-ai.com/_next/static/chunks/pages/_app-1809217628f199e5.js:25

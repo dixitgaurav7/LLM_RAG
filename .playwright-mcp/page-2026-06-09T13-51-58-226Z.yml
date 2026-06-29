@@ -1,0 +1,53 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - generic [ref=e10]:
+          - generic [ref=e11]: Data Region
+          - button "🇺🇸 US" [ref=e12] [cursor=pointer]:
+            - generic [ref=e13]: 🇺🇸
+            - generic [ref=e14]: US
+            - img [ref=e15]
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]: Create an Account
+          - generic [ref=e20]:
+            - button "Continue with Google" [ref=e22] [cursor=pointer]:
+              - img [ref=e23]
+              - generic [ref=e28]: Continue with Google
+            - generic [ref=e29]: OR
+            - generic [ref=e30]:
+              - generic [ref=e31]:
+                - generic [ref=e32]:
+                  - generic [ref=e34]: Work Email
+                  - textbox "you@company-domain.com" [ref=e36]
+                - generic [ref=e37]:
+                  - generic [ref=e39]: Password
+                  - generic [ref=e40]:
+                    - textbox "Password" [ref=e41]
+                    - img [ref=e42] [cursor=pointer]
+              - button "Create Account" [ref=e47] [cursor=pointer]
+            - generic [ref=e49]:
+              - text: Already have an account?
+              - link "Login." [ref=e50] [cursor=pointer]:
+                - /url: /auth/login
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - text: By continuing, you agree to Confident AI's
+            - link "Terms of Service" [ref=e53] [cursor=pointer]:
+              - /url: https://confident-ai.com/terms
+            - text: and
+            - link "Privacy Policy" [ref=e54] [cursor=pointer]:
+              - /url: https://www.confident-ai.com/privacy-policy
+            - text: .
+          - generic [ref=e55] [cursor=pointer]:
+            - generic [ref=e56]:
+              - checkbox "I'd like to receive product updates and news" [checked]
+            - generic [ref=e58]: I'd like to receive product updates and news
+    - complementary [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]: “
+        - blockquote [ref=e64]: Insanity is doing the same thing over and over again and expecting different results.
+        - generic [ref=e66]: — a scientist who has never tried ChatGPT
+  - alert [ref=e67]
