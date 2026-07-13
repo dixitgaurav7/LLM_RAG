@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepEval_LLM A4 Project Flowchart</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #d7dde8;
+      color: #1f2937;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 12mm;
+      background: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 10mm 10mm;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12mm;
+      padding-bottom: 7mm;
+      border-bottom: 1.6px solid #cbd5e1;
+    }
+
+    h1 {
+      margin: 0;
+      color: #111827;
+      font-size: 25px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 3mm;
+      color: #475569;
+      font-size: 10.5px;
+      line-height: 1.45;
+      max-width: 122mm;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 3mm 4mm;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    .flow {
+      margin-top: 9mm;
+      display: grid;
+      grid-template-columns: 1fr 11mm 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 5mm 3mm;
+      align-items: stretch;
+    }
+
+    .core {
+      grid-column: 1 / -1;
+      display: grid;
+      place-items: center;
+    }
+
+    .root-node {
+      width: 92mm;
+      padding: 5mm 7mm;
+      color: #ffffff;
+      background: #111827;
+      border: 2px solid #020617;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 9px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .root-node strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .root-node span {
+      display: block;
+      margin-top: 1.5mm;
+      color: #cbd5e1;
+      font-size: 10.5px;
+    }
+
+    .connector {
+      grid-column: 1 / -1;
+      min-height: 9mm;
+      position: relative;
+    }
+
+    .connector::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: #64748b;
+      transform: translateX(-50%);
+    }
+
+    .connector::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 11%;
+      right: 11%;
+      height: 2px;
+      background: #64748b;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4mm;
+    }
+
+    .lane.left {
+      grid-column: 1;
+    }
+
+    .lane.right {
+      grid-column: 3;
+    }
+
+    .midline {
+      grid-column: 2;
+      display: grid;
+      place-items: center;
+      color: #64748b;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .node {
+      min-height: 28mm;
+      padding: 4mm;
+      border: 1.4px solid;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 7px 15px rgba(15, 23, 42, 0.09);
+    }
+
+    .node h2 {
+      margin: 0 0 2.5mm;
+      font-size: 13.5px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .node p,
+    .node li {
+      font-size: 9.2px;
+      line-height: 1.35;
+    }
+
+    .node p {
+      margin: 0;
+    }
+
+    .node ul {
+      margin: 0;
+      padding-left: 4.5mm;
+    }
+
+    .config {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .examples {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+
+    .chatbot {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    .tests {
+      background: #fce7f3;
+      border-color: #db2777;
+    }
+
+    .trace {
+      background: #ede9fe;
+      border-color: #7c3aed;
+    }
+
+    .runtime {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    .risk {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      margin-top: 2mm;
+    }
+
+    .risk .node {
+      min-height: 23mm;
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+
+    .footer {
+      margin-top: 7mm;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 5mm;
+      align-items: stretch;
+    }
+
+    .summary,
+    .legend {
+      padding: 4mm;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .summary h3,
+    .legend h3 {
+      margin: 0 0 2.5mm;
+      font-size: 12px;
+    }
+
+    .summary p,
+    .legend p {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1.38;
+      color: #475569;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 4mm 1fr;
+      gap: 2mm;
+      align-items: center;
+      margin-top: 1.6mm;
+      font-size: 8.8px;
+      color: #475569;
+    }
+
+    .swatch {
+      width: 4mm;
+      height: 4mm;
+      border-radius: 2px;
+      border: 1px solid rgba(15, 23, 42, 0.2);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="content">
+      <header>
+        <div>
+          <h1>DeepEval_LLM Project Flowchart</h1>
+          <p class="subtitle">
+            A4 printable view of the current workspace: DeepEval examples, pytest evaluation suite,
+            tracing plugin, local Ollama judging, and external shopping/MCP runtime expectations.
+          </p>
+        </div>
+        <div class="badge">A4 Portrait<br>210 x 297 mm</div>
+      </header>
+
+      <section class="flow" aria-label="Project flowchart">
+        <div class="core">
+          <div class="root-node">
+            <strong>DeepEval_LLM</strong>
+            <span>Evaluation workspace for LLM, chatbot, RAG, and MCP behavior</span>
+          </div>
+        </div>
+
+        <div class="connector" aria-hidden="true"></div>
+
+        <div class="lane left">
+          <article class="node config">
+            <h2>Config & Dependencies</h2>
+            <ul>
+              <li>requirement.txt pins DeepEval 4.0.6</li>
+              <li>pytest.ini enables tracing plugin</li>
+              <li>.env.local supplies API and model settings</li>
+            </ul>
+          </article>
+
+          <article class="node examples">
+            <h2>DeepEval Examples</h2>
+            <ul>
+              <li>Basics: exact match and answer relevancy</li>
+              <li>actual_llms: Ollama model examples</li>
+              <li>buildingblocks: datasets and goldens</li>
+              <li>metrics: correctness, bias, contextual precision</li>
+            </ul>
+          </article>
+
+          <article class="node trace">
+            <h2>DeepEval Tracing</h2>
+            <ul>
+              <li>Loads .env.local and .env</li>
+              <li>Configures Confident tracing</li>
+              <li>Wraps every pytest call in a trace</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="midline" aria-hidden="true">Flow</div>
+
+        <div class="lane right">
+          <article class="node chatbot">
+            <h2>Chatbot Evaluation</h2>
+            <ul>
+              <li>Calls /api/chat/stream</li>
+              <li>Reads and clears cart APIs</li>
+              <li>Checks assistant response plus cart state</li>
+            </ul>
+          </article>
+
+          <article class="node tests">
+            <h2>Pytest Evaluation Suite</h2>
+            <ul>
+              <li>42 tests collected</li>
+              <li>Cart, RAG, multiturn, and MCP tests</li>
+              <li>Uses GEval, MCPUseMetric, PatternMatch, ExactMatch</li>
+            </ul>
+          </article>
+
+          <article class="node runtime">
+            <h2>External Runtime</h2>
+            <ul>
+              <li>Local Ollama judge model</li>
+              <li>Shopping backend at localhost:8000</li>
+              <li>MCP server expected under EASmartShopping</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="risk" aria-label="Project risks">
+        <article class="node">
+          <h2>Runtime Gap</h2>
+          <p>
+            The current tree does not include EASmartShopping/EASmartShopping, but pytest.ini
+            and MCP tests still reference that path.
+          </p>
+        </article>
+
+        <article class="node">
+          <h2>Secret Hygiene</h2>
+          <p>
+            Several examples and notebooks contain hardcoded DeepEval/Confident API keys.
+            Move them to environment variables and rotate real keys.
+          </p>
+        </article>
+      </section>
+
+      <section class="footer">
+        <div class="summary">
+          <h3>Main Execution Path</h3>
+          <p>
+            pytest loads shared fixtures, sends prompts to the shopping backend or MCP server,
+            evaluates outputs with DeepEval metrics, and records traces through the custom plugin.
+          </p>
+        </div>
+
+        <div class="legend">
+          <h3>Legend</h3>
+          <div class="legend-row"><span class="swatch" style="background:#dbeafe"></span><span>Configuration</span></div>
+          <div class="legend-row"><span class="swatch" style="background:#dcfce7"></span><span>Examples and learning scripts</span></div>
+          <div class="legend-row"><span class="swatch" style="background:#fce7f3"></span><span>Automated evaluation tests</span></div>
+          <div class="legend-row"><span class="swatch" style="background:#fee2e2"></span><span>Risks or missing pieces</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
